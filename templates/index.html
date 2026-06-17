@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+Inventory Management System
+</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+📦 Inventory Management System
+</h1>
+
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% for category,message in messages %}
+
+<div class="{{category}}">
+{{message}}
+</div>
+
+{% endfor %}
+
+{% endwith %}
+
+
+
+
+
+<div class="card">
+
+
+<h2>Add Product</h2>
+
+
+<form action="/add" method="POST">
+
+
+<input 
+type="text"
+name="name"
+placeholder="Product Name"
+required>
+
+
+<input
+type="number"
+name="stock"
+placeholder="Stock Quantity"
+required>
+
+
+<button class="add-btn">
+Add Product
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>Search Product</h2>
+
+
+<form method="GET">
+
+
+<input
+type="text"
+name="search"
+placeholder="Search product">
+
+
+<button class="add-btn">
+Search
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>Product List</h2>
+
+
+
+<table>
+
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Stock</th>
+<th>Status</th>
+<th>Update</th>
+<th>Delete</th>
+
+</tr>
+
+
+
+{% for product in products %}
+
+
+<tr>
+
+
+<td>
+{{product[0]}}
+</td>
+
+
+<td>
+{{product[1]}}
+</td>
+
+
+<td>
+{{product[2]}}
+</td>
+
+
+
+{% if product[2] <= 5 %}
+
+<td class="low">
+Low Stock
+</td>
+
+{% else %}
+
+<td class="available">
+Available
+</td>
+
+{% endif %}
+
+
+
+
+<td>
+
+
+<form action="/update/{{product[0]}}" method="POST">
+
+
+<input
+type="number"
+name="change"
+placeholder="Amount"
+required>
+
+
+<button class="plus"
+name="action"
+value="add">
+
++
+
+</button>
+
+
+<button class="minus"
+name="action"
+value="remove">
+
+-
+
+</button>
+
+
+</form>
+
+
+</td>
+
+
+
+
+<td>
+
+<a href="/delete/{{product[0]}}">
+
+<button class="delete">
+Delete
+
+</button>
+
+</a>
+
+</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+
+</table>
+
+
+</div>
+
+
+
+</div>
+
+
+</body>
+
+</html>
