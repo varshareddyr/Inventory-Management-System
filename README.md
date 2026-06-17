@@ -10,7 +10,7 @@ The Inventory Management System is a web-based application developed using Flask
 
 
 
-The application helps manage product inventory by allowing users to add products, update stock quantities, prevent negative stock values, search products, delete products, and identify low-stock items.
+The application allows users to manage product inventory by adding products, updating stock quantities, preventing negative stock values, displaying products, searching products, deleting products, and identifying low-stock items.
 
 
 
@@ -90,11 +90,15 @@ This project was developed as part of a technical case study evaluation.
 
 
 
+\---
+
+
+
 \## Project Structure
 
 
 
-
+```text
 
 Inventory-Management-System
 
@@ -116,9 +120,21 @@ Inventory-Management-System
 
 
 
-└── static
+├── static
 
-&#x20;      └── style.css
+│      └── style.css
+
+
+
+└── screenshots
+
+&#x20;      ├── home.png
+
+&#x20;      ├── add-product.png
+
+&#x20;      └── error.png
+
+```
 
 
 
@@ -132,9 +148,13 @@ Inventory-Management-System
 
 \### Step 1: Clone the repository
 
+
+
+```bash
+
 git clone https://github.com/varshareddyr/Inventory-Management-System.git
 
-
+```
 
 
 
@@ -142,11 +162,11 @@ git clone https://github.com/varshareddyr/Inventory-Management-System.git
 
 
 
-
+```bash
 
 cd Inventory-Management-System
 
-
+```
 
 
 
@@ -154,11 +174,11 @@ cd Inventory-Management-System
 
 
 
-
+```bash
 
 pip install -r requirements.txt
 
-
+```
 
 
 
@@ -166,23 +186,27 @@ pip install -r requirements.txt
 
 
 
-
+```bash
 
 python app.py
 
+```
 
 
 
-
-\### Step 5: Open in browser
-
+\### Step 5: Open the application
 
 
 
+Open the browser and visit:
+
+
+
+```text
 
 http://127.0.0.1:5000/
 
-
+```
 
 
 
@@ -210,7 +234,7 @@ The database stores:
 
 
 
-The database is automatically created when the application starts.
+The database is automatically created when the application starts for the first time.
 
 
 
@@ -224,13 +248,13 @@ The database is automatically created when the application starts.
 
 \- Stock quantity is maintained as an integer value.
 
-\- Low stock is considered when quantity is 5 or below.
+\- Low stock is considered when the quantity is 5 or below.
 
 \- The application is designed for small-scale inventory management.
 
 \- SQLite is used as a lightweight database solution.
 
-\- Users enter valid product information.
+\- Users provide valid product information while adding inventory.
 
 
 
@@ -242,19 +266,15 @@ The database is automatically created when the application starts.
 
 
 
-ChatGPT was used as an AI-assisted development tool during the development of this project.
+During the development of this project, ChatGPT was used as an AI-assisted development tool.
 
 
 
-AI assistance was used for Flask application structure, debugging errors, improving UI design, database integration guidance, and preparing project documentation.
+AI assistance was used for understanding Flask application structure, debugging errors, improving UI design, implementing database integration, validating stock management logic, and preparing project documentation. The suggestions and generated code examples were reviewed, tested, and modified according to the project requirements.
 
 
 
-The suggestions and generated code were reviewed, tested, and modified according to the project requirements.
-
-
-
-Challenges faced during development included handling stock validation, connecting frontend templates with backend logic, migrating from temporary storage to SQLite database, and improving the overall user experience.
+The major challenges encountered during development included handling stock validation, preventing negative inventory values, connecting frontend templates with backend routes, integrating SQLite database storage, and improving the overall user experience. AI assistance helped in identifying issues faster and provided guidance for implementing better solutions.
 
 
 
@@ -266,17 +286,27 @@ Challenges faced during development included handling stock validation, connecti
 
 
 
-Screenshots of the application can be added here:
+\### Home Page
 
 
 
-1\. Main inventory page
+!\[Home Page](screenshots/home.png)
 
-2\. Add product functionality
 
-3\. Stock update functionality
 
-4\. Negative stock validation message
+\### Add Product
+
+
+
+!\[Add Product](screenshots/add-product.png)
+
+
+
+\### Stock Validation
+
+
+
+!\[Stock Error](screenshots/error.png)
 
 
 
@@ -293,6 +323,8 @@ Screenshots of the application can be added here:
 
 
 GitHub:
+
+
 
 https://github.com/varshareddyr
 
